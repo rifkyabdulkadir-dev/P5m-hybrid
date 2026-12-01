@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142a38"><meta name="description" content="P5M AI Hybrid - analisis total poin pertandingan sepak bola">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>P5M AI Hybrid</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">P5</div><div><b>P5M AI HYBRID</b><small>Football Points Intelligence</small></div></div>
+  <span id="connection" class="pill">Offline-ready</span>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-page="predict">Prediksi</button>
+  <button class="tab" data-page="history">Riwayat</button>
+  <button class="tab" data-page="settings">Data & Pengaturan</button>
+</nav>
+<main>
+<section id="predict" class="page active">
+  <div class="intro"><div><p class="eyebrow">MESIN ANALISIS</p><h1>Prediksi total poin</h1><p class="muted">Hitung poin kedua tim secara terpisah, lalu bandingkan dengan nilai tengah pasar.</p></div></div>
+  <div class="card">
+    <h2>Informasi pertandingan</h2>
+    <div class="formgrid">
+      <label>Tim A<input id="teamA" placeholder="Contoh: Arsenal"></label>
+      <label>Tim B<input id="teamB" placeholder="Contoh: Chelsea"></label>
+      <label>Liga<input id="league" placeholder="Contoh: Premier League"></label>
+      <label>Tanggal<input id="matchDate" type="date"></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sectionhead"><div><h2>Data P5M – Tim A</h2><p class="muted">Masukkan total statistik untuk masing-masing dari 5 laga terakhir.</p></div></div>
+    <div id="teamArows" class="matches"></div>
+  </div>
+  <div class="card">
+    <div class="sectionhead"><div><h2>Data P5M – Tim B</h2><p class="muted">Gunakan urutan terbaru ke terlama.</p></div></div>
+    <div id="teamBrows" class="matches"></div>
+  </div>
+  <div class="card">
+    <h2>Odds rentang total poin (opsional)</h2>
+    <p class="muted">Masukkan odds desimal untuk setiap rentang yang tersedia. Odds hanya menjadi pembanding, bukan input prediksi P5M.</p>
+    <div id="oddsRows" class="oddsgrid"></div>
+    <label class="inlinecheck"><input type="checkbox" id="useOdds" checked> Aktifkan pembanding nilai tengah pasar</label>
+  </div>
+  <button id="calculate" class="primary wide">Hitung prediksi P5M Hybrid</button>
+  <div id="results" class="results hidden"></div>
+</section>
+<section id="history" class="page">
+  <div class="pagehead"><div><p class="eyebrow">DATABASE LOKAL</p><h1>Riwayat prediksi</h1></div><button id="export" class="secondary">Ekspor CSV</button></div>
+  <div id="historyList"></div>
+  <p class="muted tiny">Riwayat disimpan di perangkat/browser ini. Ekspor secara berkala sebagai cadangan.</p>
+</section>
+<section id="settings" class="page">
+  <p class="eyebrow">KONEKSI DAN KONFIGURASI</p><h1>Data & Pengaturan</h1>
+  <div class="card">
+    <h2>Status sumber data</h2><p id="apiStatus" class="muted">Belum terhubung ke server data. Aplikasi tetap dapat digunakan dengan input manual.</p>
+    <label>Alamat server P5M<input id="apiBase" placeholder="https://server-anda.example.com"></label>
+    <button id="testServer" class="secondary wide">Uji koneksi server</button>
+  </div>
+  <div class="card">
+    <h2>Bobot statistik P5M</h2>
+    <div class="weightrow"><span>Gol</span><b>10 poin</b></div><div class="weightrow"><span>Corner</span><b>3 poin</b></div>
+    <div class="weightrow"><span>Penalti diberikan</span><b>10 poin</b></div><div class="weightrow"><span>Kartu kuning</span><b>3 poin</b></div><div class="weightrow"><span>Kartu merah</span><b>10 poin</b></div>
+    <p class="tiny muted">Bobot adalah konfigurasi metode yang diminta. Verifikasi aturan settlement pasar 1xBet secara terpisah sebelum digunakan.</p>
+  </div>
+  <div class="card">
+    <h2>Backup data</h2><button id="backup" class="secondary wide">Unduh backup JSON</button>
+    <label class="filelabel">Pulihkan backup JSON<input type="file" id="restore" accept="application/json"></label>
+  </div>
+</section>
+</main>
+<footer> P5M AI Hybrid v1.0 • Model statistik eksperimental • Bukan jaminan hasil </footer>
+<script src="app.js"></script>
+</body></html>
